@@ -1,0 +1,4 @@
+// 기보를 엔진으로 훑어 수마다 집 차이와 손해, 엔진이 고른 수를 적는다. node tools/review.js <읽기 수> <나올 폴더> <기보…>
+const{wake,board,show}=require('./lib.js'),fs=require('fs'),G=require('../course/games.json'),C='ABCDEFGHJKLMNOPQRST',co=i=>i>360?'쉼':C[i%19]+(19-(i/19|0));const[,,VIS,DIR,...K]=process.argv;
+(async()=>{const E=await wake();for(const k of K){const g=G[k],o=[];let pv=null;for(let i=0;i<=g.m.length;i++){const r=E.think({z:19,rule:0,komi:g.k,first:1,set:[],m:g.m.slice(0,i).map((x,j)=>[x,1+j%2])},{visits:+VIS,top:3}),s=r.s;if(i)o.at(-1).l=+(((i%2)?1:-1)*(pv-s)).toFixed(1);if(i<g.m.length)o.push({n:i+1,m:co(g.m[i]),s:+s.toFixed(1),w:+r.w.toFixed(2),t:r.top.map(q=>co(q.m)+':'+q.n).join(' ')});else o.push({n:'끝',s:+s.toFixed(1)});pv=s}
+  fs.writeFileSync(DIR+'/'+k+'.txt',o.map(x=>`${x.n}${x.n%2?'●':'○'}${x.m} 앞${x.s} ${x.w??''} 손해${x.l??''} [${x.t??''}]`).join('\n'));console.log(k)}})();
